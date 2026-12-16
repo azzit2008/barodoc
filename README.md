@@ -19,7 +19,7 @@
   - 바로독(BaroDoc): [https://azzit2008.github.io/barodoc/](https://azzit2008.github.io/barodoc/) (`index.html`)
   - 바로독(BaroDoc) Lite: [https://azzit2008.github.io/barodoc/lite.html](https://azzit2008.github.io/barodoc/lite.html) (`lite.html`)
 - **오프라인 직접 실행**: 공식 저장소에서 `lite.html` 파일을 내려받아 PC나 모바일에 저장한 뒤 브라우저로 열면 인터넷 연결 없이도 바로 사용할 수 있습니다.
-- **배포 제한 안내**: 본 소프트웨어의 공식 배포는 위 저장소(https://github.com/azzit2008/barodoc)에서만 가능하며, 무단 재업로드·미러링 및 타 경로 재배포는 금지됩니다.
+- **배포 제한 안내**: 본 소프트웨어의 공식 배포는 위 저장소(https://github.com/azzit2008/barodoc) 에서만 가능하며, 무단 재업로드·미러링 및 타 경로 재배포는 금지됩니다.
 
 ---
 
