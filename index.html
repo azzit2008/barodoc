@@ -327,6 +327,19 @@
     </div>
   </header>
 
+  <!-- KakaoTalk In-App Browser Banner (Hidden in normal browsers) -->
+  <div id="kakaoInAppBanner" class="no-print hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs sm:text-sm text-amber-900 font-semibold" id="kakaoInAppMsg">
+        카카오톡 내장 브라우저에서는 인쇄·PDF 저장이 제한될 수 있습니다. 기본 브라우저로 열어 주세요.
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnOpenExternalBrowser" type="button" class="hidden px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">기본 브라우저로 열기</button>
+        <button id="btnCloseKakaoBanner" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <main class="max-w-[1440px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
     <!-- Workflow Selector Bar -->
     <section class="no-print mb-5">
@@ -2762,7 +2775,62 @@
       });
     }
 
+
+    function setupKakaoInAppHelper() {
+      const ua = navigator.userAgent || '';
+      if (!/KAKAOTALK/i.test(ua)) return;
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+
+      const banner = document.getElementById('kakaoInAppBanner');
+      const msgEl = document.getElementById('kakaoInAppMsg');
+      const openBtn = document.getElementById('btnOpenExternalBrowser');
+      const closeBtn = document.getElementById('btnCloseKakaoBanner');
+      if (!banner) return;
+
+      const targetUrl = location.href;
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      function openInAndroidExternal() {
+        try {
+          location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
+        } catch (e) {}
+        setTimeout(function () {
+          try {
+            var noProto = targetUrl.replace(/^https?:\/\//i, '');
+            location.href = 'intent://' + noProto + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(targetUrl) + ';end';
+          } catch (e2) {}
+        }, 350);
+      }
+
+      if (isAndroid) {
+        if (msgEl) {
+          msgEl.textContent = '카카오톡 내장 브라우저에서는 인쇄·PDF 저장이 제한될 수 있습니다. 아래 버튼을 눌러 기본 브라우저로 열어 주세요.';
+        }
+        if (openBtn) {
+          openBtn.classList.remove('hidden');
+          openBtn.addEventListener('click', openInAndroidExternal);
+        }
+        banner.classList.remove('hidden');
+        openInAndroidExternal();
+      } else if (isIOS) {
+        if (msgEl) {
+          msgEl.textContent = '아이폰 카카오톡에서는 인쇄·PDF 저장이 제한될 수 있습니다. 화면 하단(또는 우측) 공유/메뉴(⋯) 버튼을 눌러 "Safari로 열기"를 선택해 주세요.';
+        }
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.remove('hidden');
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          banner.classList.add('hidden');
+        });
+      }
+    }
+
     function init() {
+      setupKakaoInAppHelper();
       loadStorage();
       syncInputsFromState();
       bindFormInputs();
