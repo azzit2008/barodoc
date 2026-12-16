@@ -19,7 +19,7 @@
   - 바로독(BaroDoc): [https://azzit2008.github.io/barodoc/](https://azzit2008.github.io/barodoc/) (`index.html`)
   - 바로독(BaroDoc) Lite: [https://azzit2008.github.io/barodoc/lite.html](https://azzit2008.github.io/barodoc/lite.html) (`lite.html`)
 - **오프라인 직접 실행**: 공식 저장소에서 `lite.html` 파일을 내려받아 PC나 모바일에 저장한 뒤 브라우저로 열면 인터넷 연결 없이도 바로 사용할 수 있습니다.
-- **배포 제한 안내**: 본 소프트웨어의 공식 배포는 위 저장소(https://github.com/azzit2008/barodoc)에서만 가능하며, 무단 재업로드·미러링 및 타 경로 재배포는 금지됩니다.
+- **배포 제한 안내**: 본 소프트웨어의 공식 배포는 위 저장소(https://github.com/azzit2008/barodoc) 에서만 가능하며, 무단 재업로드·미러링 및 타 경로 재배포는 금지됩니다.
 
 ---
 
@@ -55,7 +55,7 @@
 ## 라이선스 (License)
 
 본 소프트웨어는 **사용은 제한 없이 자유로우나, 수정·개작은 금지**되는 조건으로 배포됩니다.  
-자세한 법적 조건은 저장소 내 [LICENCE.md](https://github.com/azzit2008/barodoc.lo/main/LICENCE.md) 전문을 참고해 주세요.
+자세한 법적 조건은 저장소 내 [LICENCE.md]([https://github.com/azzit2008/barodoc.lo/main/LICENCE.md](https://github.com/azzit2008/barodoc/blob/main/LICENSE.md) 전문을 참고해 주세요.
 
 - **허용**: 개인·업무·영리/비영리 목적 구분 없이 무제한 무료 사용 (공식 배포 주소: https://github.com/azzit2008/barodoc)
 - **금지**: 공식 저장소 외 무단 재배포·재업로드·미러링, 그리고 저작권자의 사전 서면 동의 없는 소스 코드·서식·디자인의 수정, 변경, 개작 및 2차적 저작물 작성
