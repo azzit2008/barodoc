@@ -767,7 +767,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">신청(작성)일자</label>
-              <input type="date" id="inpDocDate" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+              <input type="text" id="inpDocDate" maxlength="10" inputmode="numeric" placeholder="예: 2026-12-17" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">업무 처리 사업장 (본점 / 영업소)</label>
@@ -1003,7 +1003,7 @@
             <div id="sectionBoard" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1">이사회 개최일시</label>
-                <input type="text" id="inpBoardDateTime" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <input type="text" id="inpBoardDateTime" maxlength="16" placeholder="예: 2026-12-17 10:00" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
               </div>
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1">재적 / 참석 이사 수</label>
@@ -1317,7 +1317,7 @@
         transferNote: '전세버스 운송사업 권리 양도·양수',
         otherAddr: '경기도 용인시 기흥구 중부대로 411',
         includeBoard: true,
-        boardDateTime: `${new Date().getFullYear()}년 ${new Date().getMonth() + 1}월 ${new Date().getDate()}일 10:00`,
+        boardDateTime: `${todayStr()} 10:00`,
         boardQuorum: '재적 임원 1명 중 1명 출석',
         boardExcludedIndices: [],
         boardChairIndex: 0,
@@ -1439,45 +1439,45 @@
 
     const WORKFLOW_META = {
       new_reg: {
-        label: '신규등록 (증차·신차)',
+        label: '증차·신차 (신규등록)',
         docs: ['plan_change_14', 'plan_compare', 'board_minutes', 'delegation_city', 'new_reg_9', 'acq_tax', 'delegation'],
         checklist: [
           '[1단계 조합·관청] 사업계획 변경(증차) 신청서(별지 제14호), 사업계획서(신·구 대비표), 이사회 회의록, 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 지참서류] 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 차고지 확보서류(토지등기부·임대계약서)',
           '[2단계 등록사업소] 자동차 신규등록 신청서(별지 제9호), 취득세 신고서, 위임장(대리인 신분증 사본)',
-          '[2단계 지참서류] 증차 신고수리 공문, 임시운행허가증·임시번호판, 영업용 책임보험가입증명서, 법인인감증명서, 세금계산서(차량 매입), 자동차제작증(또는 수입신고필증)'
+          '[2단계 지참서류] 증차 신고수리 공문, 임시운행허가증·임시번호판, 영업용 책임보험가입증명서, 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서(차량 매입), 자동차제작증(또는 수입신고필증)'
         ]
       },
       transfer: {
-        label: '이전등록 (양도·양수)',
+        label: '양도·양수 (이전등록)',
         docs: ['transfer_report_17', 'transfer_contract', 'board_minutes', 'delegation_city', 'car_transfer_14', 'transfer_cert_15', 'acq_tax', 'delegation'],
         checklist: [
           '[1단계 조합·관청] 양도·양수 신고서(별지 제17호), 양도·양수 계약서, 이사회 회의록(양도·양수 각), 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 지참서류] 양도 차량 등록증 사본, 양도·양수인 법인인감증명서·법인등기부등본·사업자등록증 사본, 최저 등록기준대수 충족 확인',
           '[2단계 등록사업소] 이전등록 신청서(별지 제14호, 계약일 15일 이내), 자동차양도증명서(별지 제15호), 취득세 신고서, 위임장(대리인 신분증 사본)',
-          '[2단계 지참서류] 양도·양수 수리공문, 자동차등록증 원본, 영업용 책임보험가입증명서, 양도인 매도용 법인인감증명서, 양수인 법인인감증명서, 세금계산서'
+          '[2단계 지참서류] 양도·양수 수리공문, 자동차등록증 원본, 영업용 책임보험가입증명서, 양도인 매도용 법인인감증명서, 양수인 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서'
         ]
       },
       sale: {
-        label: '차량매각 (감차·매도)',
+        label: '감차·매도 (차량매각)',
         docs: ['plan_change_reduce_14', 'plan_compare', 'board_minutes', 'delegation_city', 'car_change_11', 'delegation_old', 'transfer_cert_15', 'transfer_contract'],
         checklist: [
           '[1단계 조합·관청] 사업계획 변경(감차) 신청서(별지 제14호), 사업계획서(신·구 대비표), 이사회 회의록, 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 지참서류] 자동차등록원부(갑·을), 법인인감증명서, 법인등기부등본, 사업자등록증 사본',
           '[2단계 용도변경] 자동차 변경등록 신청서(별지 제11호, 영업용→자가용), 위임장(용도변경용·대리인 신분증)',
-          '[2단계 지참서류] 감차 수리공문, 자동차등록증 원본, 영업용 번호판 2매, 자가용 책임보험가입증명서, 법인인감증명서',
+          '[2단계 지참서류] 감차 수리공문, 자동차등록증 원본, 영업용 번호판 2매, 자가용 책임보험가입증명서, 법인인감증명서, 법인등기부등본, 사업자등록증 사본',
           '[3단계 자가용 매도] 자가용 번호 자동차양도증명서(별지 제15호), 양도·양수 계약서',
-          '[3단계 지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 세금계산서(매각)'
+          '[3단계 지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서(매각)'
         ]
       },
       purpose_change: {
-        label: '용도변경 (대폐차·전환)',
+        label: '대폐차·전환 (용도변경)',
         docs: ['plan_change_replace_15', 'plan_compare', 'board_minutes', 'delegation_city', 'car_change_11', 'delegation'],
         checklist: [
           '[1단계 조합·관청] 사업계획 변경(대폐차) 신고서(별지 제15호), 신·구 대비표, 이사회 회의록, 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 조합·관청] 법인등기부등본, 법인인감증명서, 기존 차량 등록증 사본, 대체차량 확보서류(제작증 등)',
           '[2단계 등록사업소] 여객자동차운송사업계획 변경신고필증, 자동차 변경등록 신청서(별지 제11호)',
-          '[2단계 지참서류] 기존 자동차등록증 원본, 번호판 2매, 영업용 책임보험가입증명서, 차령 요건 확인'
+          '[2단계 지참서류] 기존 자동차등록증 원본, 번호판 2매, 영업용 책임보험가입증명서, 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 차령 요건 확인'
         ]
       }
     };
@@ -1488,6 +1488,35 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function formatDateInput(raw) {
+      const d = String(raw || '').replace(/\D/g, '').slice(0, 8);
+      if (d.length <= 4) return d;
+      if (d.length <= 6) return d.slice(0, 4) + '-' + d.slice(4);
+      return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
+    }
+
+    function formatDateTimeInput(raw) {
+      const d = String(raw || '').replace(/\D/g, '').slice(0, 12);
+      if (d.length <= 4) return d;
+      if (d.length <= 6) return d.slice(0, 4) + '-' + d.slice(4);
+      if (d.length <= 8) return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
+      if (d.length <= 10) return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8) + ' ' + d.slice(8);
+      return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8) + ' ' + d.slice(8, 10) + ':' + d.slice(10);
+    }
+
+    function formatBoardDateTime(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '      년     월     일    시   분';
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2}))?$/);
+      if (m) {
+        const timePart = m[4] ? ' ' + String(m[4]).padStart(2, '0') + '시 ' + m[5] + '분' : '';
+        return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일' + timePart;
+      }
+      return s.replace(/(\d{1,2}):(\d{2})(?!\d)/, function (_, hh, mm) {
+        return String(hh).padStart(2, '0') + '시 ' + mm + '분';
+      });
     }
 
     function formatKoreanDate(isoDate) {
@@ -1698,7 +1727,7 @@
         const rawReason = isReduce
           ? (f.planReason && f.planReason !== '여객 수송 수요 대응을 위한 신규 전세버스 증차 등록' ? f.planReason : `여객 수요 감소로 인한 사업구조 개선\n(차고지: ${garage})`)
           : (f.planReason || `여객 수송 수요 대응을 위한 신규 전세버스 증차 등록`);
-        const reasonText = rawReason.replace(/\s*\(차고지:/g, '\n(차고지:');
+        const reasonText = (c.isBranch ? `[영업소: ${c.branchName}] ` : '[본점] ') + rawReason.replace(/\s*\(차고지:/g, '\n(차고지:');
         return `
           <div class="a4-pdf-sheet">
             <img class="pdf-bg" src="${PDF_BG.passenger_14}" alt="별지 제14호서식 원본" />
@@ -1962,7 +1991,7 @@
               <thead><tr><th style="width:18%">구분</th><th style="width:41%">변경 전 (구 사업계획)</th><th style="width:41%">변경 후 (신 사업계획)</th></tr></thead>
               <tbody>
                 <tr><th>사업의 종류</th><td class="text-center">전세버스운송사업</td><td class="text-center">전세버스운송사업</td></tr>
-                <tr><th>보유 차량 대수</th><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${fleet}</strong> 대</td><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${afterFleet}</strong> 대 (${isSale ? '1대 감차' : isReplace ? '대폐차 대수 유지' : '1대 증차'})</td></tr>
+                <tr><th>보유 차량 대수<br/><span class="text-[11px] font-normal">(${c.isBranch ? escapeHtml(c.branchName) : '본점'})</span></th><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${fleet}</strong> 대</td><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${afterFleet}</strong> 대 (${isSale ? '1대 감차' : isReplace ? '대폐차 대수 유지' : '1대 증차'})</td></tr>
                 <tr>
                   <th>대상 차량 내역</th>
                   <td>${isReplace ? `차량번호: ${escapeHtml(f.oldPlateNo)}<br/>차종/차명: ${escapeHtml(f.oldCarType || '대형')} · ${escapeHtml(f.oldCarModel || f.oldCarDesc)}<br/>차대번호: ${escapeHtml(f.oldVin || '-')}<br/>연식/정원: ${escapeHtml(f.oldYear || '-')} / ${escapeHtml(f.oldSeats || '-')}` : isSale ? '-' : '해당 없음 (신규 증차)'}</td>
@@ -1983,17 +2012,15 @@
 
       // 9. 이사회 회의록
       if (docKey === 'board_minutes') {
-        const hasAnyBranch = getCompanyBranches(state.company).length > 0;
-        const agendaSitePrefix = hasAnyBranch ? (c.isBranch ? `영업소:${c.branchName}의 ` : '본점의 ') : '';
         const agendaMap = {
-          new_reg: `제1호 의안: ${agendaSitePrefix}신규 전세버스 1대 증차(${f.carModel}, ${f.plateNo}) 및 사업계획 변경의 건`,
-          transfer: `제1호 의안: ${agendaSitePrefix}여객자동차운송사업(전세버스) 양도·양수 계약 체결 및 신고의 건`,
-          sale: f.saleSubType === 'simple_sale' ? `제1호 의안: ${agendaSitePrefix}보유 자가용 차량 1대 매각(${f.plateNo})의 건` : `제1호 의안: ${agendaSitePrefix}보유 전세버스 1대 매각(${f.plateNo}) 및 사업계획 감차 변경의 건`,
+          new_reg: `제1호 의안: 신규 전세버스 1대 증차(${f.carModel}, ${f.plateNo}) 및 사업계획 변경의 건`,
+          transfer: `제1호 의안: 여객자동차운송사업(전세버스) 양도·양수 계약 체결 및 신고의 건`,
+          sale: f.saleSubType === 'simple_sale' ? `제1호 의안: 보유 자가용 차량 1대 매각(${f.plateNo})의 건` : `제1호 의안: 보유 전세버스 1대 매각(${f.plateNo}) 및 사업계획 감차 변경의 건`,
           purpose_change: f.changeType === 'same_type'
-            ? `제1호 의안: ${agendaSitePrefix}동일차종간 대폐차(기존차량 ${f.oldPlateNo} → ${f.replaceTarget === 'used_car' ? '중고차량' : '신규차량'} 충당, 차량번호 동일로 차대번호 구분)의 건`
+            ? `제1호 의안: 동일차종간 대폐차(기존차량 ${f.oldPlateNo} → ${f.replaceTarget === 'used_car' ? '중고차량' : '신규차량'} 충당, 차량번호 동일로 차대번호 구분)의 건`
             : f.changeType === 'diff_type'
-            ? (() => { const ot = f.oldCarType || ((f.oldCarDesc || '').match(/(중형|대형)/) || [])[1] || '기존차종'; return `제1호 의안: ${agendaSitePrefix}타 차종간 대폐차(차종변경: ${ot} → ${f.carType || '대형'}, 차량번호 ${f.oldPlateNo || f.plateNo})의 건`; })()
-            : `제1호 의안: ${agendaSitePrefix}기존 영업용 차량(${f.oldPlateNo}) 자가용 전환 및 보유 자가용(${f.plateNo}) 영업용(${f.oldPlateNo}) 용도변경의 건`
+            ? (() => { const ot = f.oldCarType || ((f.oldCarDesc || '').match(/(중형|대형)/) || [])[1] || '기존차종'; return `제1호 의안: 타 차종간 대폐차(차종변경: ${ot} → ${f.carType || '대형'}, 차량번호 ${f.oldPlateNo || f.plateNo})의 건`; })()
+            : `제1호 의안: 기존 영업용 차량(${f.oldPlateNo}) 자가용 전환 및 보유 자가용(${f.plateNo}) 영업용(${f.oldPlateNo}) 용도변경의 건`
         };
         const boardInfo = getBoardDirectorsInfo(c, f);
         const directorsList = boardInfo.attendingDirectors;
@@ -2007,7 +2034,7 @@
             </div>
             <div class="doc-title border-b-2 border-gray-900 mb-4">이 사 회  회 의 록</div>
             <table class="doc-table mb-4">
-              <tr><th style="width:22%">회사명</th><td>${escapeHtml(c.name)}</td><th style="width:20%">개최일시</th><td>${escapeHtml(f.boardDateTime)}</td></tr>
+              <tr><th style="width:22%">회사명</th><td>${escapeHtml(c.name)}${c.isBranch ? ` <span class="text-xs font-semibold">(${escapeHtml(c.branchName)})</span>` : ' <span class="text-xs">(본점)</span>'}</td><th style="width:20%">개최일시</th><td>${escapeHtml(formatBoardDateTime(f.boardDateTime))}</td></tr>
               <tr><th>개최장소</th><td>${escapeHtml(f.boardPlace)}</td><th>출석현황</th><td>${escapeHtml(f.boardQuorum)}</td></tr>
               <tr><th>전체 임원 명단</th><td colspan="3">${boardInfo.allDirectors.map((d) => escapeHtml(d)).join(', ')}</td></tr>
               <tr><th>참석 임원 명단</th><td colspan="3">${directorsList.map((d) => escapeHtml(d)).join(', ')}</td></tr>
@@ -2202,7 +2229,7 @@
               「지방세법」 제20조에 따라 위와 같이 취득세를 신고합니다.
               <div class="text-center font-semibold mt-5 mb-4">${dateTxt}</div>
               <div class="text-right pr-6">신고인: <strong>${escapeHtml(c.name)}</strong> 대표 <strong>${escapeHtml(c.ceo)}</strong> <span class="stamp-box">(인)</span></div>
-              <div class="mt-4 font-bold" style="font-size: 17px;">${escapeHtml(c.authority)} 귀하</div>
+              <div class="mt-4 font-bold text-[13px]">${escapeHtml(c.authority)} 귀하</div>
             </div>
           </div>
         `;
@@ -3035,7 +3062,7 @@
         customChecklistTitle = '단순 매도 (자가용 차량 매각) 구비서류 체크리스트';
         checklistArr = [
           '[1단계 매도 서류] ' + (state.form.includeBoard ? '이사회 회의록, ' : '') + '자동차양도증명서(별지 제15호), 차량 양도·양수 계약서',
-          '[지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 사업자등록증 사본, 세금계산서(매각)'
+          '[지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서(매각)'
         ];
       }
       if (state.workflow === 'purpose_change') {
@@ -3105,10 +3132,14 @@
       const chkSiteBadge = c.isBranch ? ` [영업소: ${c.branchName}]` : ' [본점]';
       customChecklistTitle = customChecklistTitle + chkSiteBadge;
       if (c.isBranch) {
-        checklistArr = [
-          `[영업소 구분: ${c.branchName}] 지점 사업자등록증 사본(해당 시), 본점 법인인감증명서·법인등기부등본 및 ${c.branchName} 차고지 확보서류를 함께 준비하세요.`,
-          ...checklistArr
-        ];
+        checklistArr = checklistArr.map((item) => {
+          if (!item.includes('지참서류')) return item;
+          return item
+            .replace(/사업자등록증 사본/g, `사업자등록증 사본(본점·${c.branchName} 지점)`)
+            .replace(/법인등기부등본/g, '법인등기부등본(본점)')
+            .replace(/차고지 확보서류/g, `${c.branchName} 차고지 확보서류`)
+            .replace(/(양도인 매도용 |양수인 )?법인인감증명서/g, (m, p) => p ? m : '법인인감증명서(본점)');
+        });
       }
       document.getElementById('checklistTitle').textContent = customChecklistTitle;
       document.getElementById('checklistItems').innerHTML = checklistArr
@@ -3156,9 +3187,20 @@
       ];
       map.forEach(([id, key]) => {
         const el = document.getElementById(id);
-        el.addEventListener('input', () => {
+        el.addEventListener('input', (e) => {
           let val = el.value;
-          if (id === 'inpVin' || id === 'inpOldVin') {
+          const isDeleting = e && e.inputType && e.inputType.indexOf('delete') === 0;
+          if (id === 'inpDocDate') {
+            if (!isDeleting) {
+              val = formatDateInput(val);
+              if (el.value !== val) el.value = val;
+            }
+          } else if (id === 'inpBoardDateTime') {
+            if (!isDeleting) {
+              val = formatDateTimeInput(val);
+              if (el.value !== val) el.value = val;
+            }
+          } else if (id === 'inpVin' || id === 'inpOldVin') {
             val = formatVin(val);
             if (el.value !== val) el.value = val;
           } else if (id === 'inpOtherRegNo') {
