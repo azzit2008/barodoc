@@ -1345,7 +1345,7 @@
         const rawReason = isReduce
           ? (f.planReason && f.planReason !== '여객 수송 수요 대응을 위한 신규 전세버스 증차 등록' ? f.planReason : `여객 수요 감소로 인한 사업구조 개선\n(차고지: ${garage})`)
           : (f.planReason || `여객 수송 수요 대응을 위한 신규 전세버스 증차 등록`);
-        const reasonText = (c.isBranch ? `[영업소: ${c.branchName}] ` : '[본점] ') + rawReason.replace(/\s*\(차고지:/g, '\n(차고지:');
+        const reasonText = rawReason.replace(/\s*\(차고지:/g, '\n(차고지:');
         return `
           <div class="a4-pdf-sheet">
             <img class="pdf-bg" src="${PDF_BG.passenger_14}" alt="별지 제14호서식 원본" />
@@ -1609,7 +1609,7 @@
               <thead><tr><th style="width:18%">구분</th><th style="width:41%">변경 전 (구 사업계획)</th><th style="width:41%">변경 후 (신 사업계획)</th></tr></thead>
               <tbody>
                 <tr><th>사업의 종류</th><td class="text-center">전세버스운송사업</td><td class="text-center">전세버스운송사업</td></tr>
-                <tr><th>보유 차량 대수<br/><span class="text-[11px] font-normal">(${c.isBranch ? escapeHtml(c.branchName) : '본점'})</span></th><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${fleet}</strong> 대</td><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${afterFleet}</strong> 대 (${isSale ? '1대 감차' : isReplace ? '대폐차 대수 유지' : '1대 증차'})</td></tr>
+                <tr><th>보유 차량 대수</th><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${fleet}</strong> 대</td><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${afterFleet}</strong> 대 (${isSale ? '1대 감차' : isReplace ? '대폐차 대수 유지' : '1대 증차'})</td></tr>
                 <tr>
                   <th>대상 차량 내역</th>
                   <td>${isReplace ? `차량번호: ${escapeHtml(f.oldPlateNo)}<br/>차종/차명: ${escapeHtml(f.oldCarType || '대형')} · ${escapeHtml(f.oldCarModel || f.oldCarDesc)}<br/>차대번호: ${escapeHtml(f.oldVin || '-')}<br/>연식/정원: ${escapeHtml(f.oldYear || '-')} / ${escapeHtml(f.oldSeats || '-')}` : isSale ? '-' : '해당 없음 (신규 증차)'}</td>
@@ -1630,15 +1630,17 @@
 
       // 9. 이사회 회의록
       if (docKey === 'board_minutes') {
+        const hasAnyBranch = getCompanyBranches(state.company).length > 0;
+        const agendaSitePrefix = hasAnyBranch ? (c.isBranch ? `영업소:${c.branchName}의 ` : '본점의 ') : '';
         const agendaMap = {
-          new_reg: `제1호 의안: 신규 전세버스 1대 증차(${f.carModel}, ${f.plateNo}) 및 사업계획 변경의 건`,
-          transfer: `제1호 의안: 여객자동차운송사업(전세버스) 양도·양수 계약 체결 및 신고의 건`,
-          sale: f.saleSubType === 'simple_sale' ? `제1호 의안: 보유 자가용 차량 1대 매각(${f.plateNo})의 건` : `제1호 의안: 보유 전세버스 1대 매각(${f.plateNo}) 및 사업계획 감차 변경의 건`,
+          new_reg: `제1호 의안: ${agendaSitePrefix}신규 전세버스 1대 증차(${f.carModel}, ${f.plateNo}) 및 사업계획 변경의 건`,
+          transfer: `제1호 의안: ${agendaSitePrefix}여객자동차운송사업(전세버스) 양도·양수 계약 체결 및 신고의 건`,
+          sale: f.saleSubType === 'simple_sale' ? `제1호 의안: ${agendaSitePrefix}보유 자가용 차량 1대 매각(${f.plateNo})의 건` : `제1호 의안: ${agendaSitePrefix}보유 전세버스 1대 매각(${f.plateNo}) 및 사업계획 감차 변경의 건`,
           purpose_change: f.changeType === 'same_type'
-            ? `제1호 의안: 동일차종간 대폐차(기존차량 ${f.oldPlateNo} → ${f.replaceTarget === 'used_car' ? '중고차량' : '신규차량'} 충당, 차량번호 동일로 차대번호 구분)의 건`
+            ? `제1호 의안: ${agendaSitePrefix}동일차종간 대폐차(기존차량 ${f.oldPlateNo} → ${f.replaceTarget === 'used_car' ? '중고차량' : '신규차량'} 충당, 차량번호 동일로 차대번호 구분)의 건`
             : f.changeType === 'diff_type'
-            ? (() => { const ot = f.oldCarType || ((f.oldCarDesc || '').match(/(중형|대형)/) || [])[1] || '기존차종'; return `제1호 의안: 타 차종간 대폐차(차종변경: ${ot} → ${f.carType || '대형'}, 차량번호 ${f.oldPlateNo || f.plateNo})의 건`; })()
-            : `제1호 의안: 기존 영업용 차량(${f.oldPlateNo}) 자가용 전환 및 보유 자가용(${f.plateNo}) 영업용(${f.oldPlateNo}) 용도변경의 건`
+            ? (() => { const ot = f.oldCarType || ((f.oldCarDesc || '').match(/(중형|대형)/) || [])[1] || '기존차종'; return `제1호 의안: ${agendaSitePrefix}타 차종간 대폐차(차종변경: ${ot} → ${f.carType || '대형'}, 차량번호 ${f.oldPlateNo || f.plateNo})의 건`; })()
+            : `제1호 의안: ${agendaSitePrefix}기존 영업용 차량(${f.oldPlateNo}) 자가용 전환 및 보유 자가용(${f.plateNo}) 영업용(${f.oldPlateNo}) 용도변경의 건`
         };
         const boardInfo = getBoardDirectorsInfo(c, f);
         const directorsList = boardInfo.attendingDirectors;
@@ -1652,7 +1654,7 @@
             </div>
             <div class="doc-title border-b-2 border-gray-900 mb-4">이 사 회  회 의 록</div>
             <table class="doc-table mb-4">
-              <tr><th style="width:22%">회사명</th><td>${escapeHtml(c.name)}${c.isBranch ? ` <span class="text-xs font-semibold">(${escapeHtml(c.branchName)})</span>` : ' <span class="text-xs">(본점)</span>'}</td><th style="width:20%">개최일시</th><td>${escapeHtml(f.boardDateTime)}</td></tr>
+              <tr><th style="width:22%">회사명</th><td>${escapeHtml(c.name)}</td><th style="width:20%">개최일시</th><td>${escapeHtml(f.boardDateTime)}</td></tr>
               <tr><th>개최장소</th><td>${escapeHtml(f.boardPlace)}</td><th>출석현황</th><td>${escapeHtml(f.boardQuorum)}</td></tr>
               <tr><th>전체 임원 명단</th><td colspan="3">${boardInfo.allDirectors.map((d) => escapeHtml(d)).join(', ')}</td></tr>
               <tr><th>참석 임원 명단</th><td colspan="3">${directorsList.map((d) => escapeHtml(d)).join(', ')}</td></tr>
@@ -1847,7 +1849,7 @@
               「지방세법」 제20조에 따라 위와 같이 취득세를 신고합니다.
               <div class="text-center font-semibold mt-5 mb-4">${dateTxt}</div>
               <div class="text-right pr-6">신고인: <strong>${escapeHtml(c.name)}</strong> 대표 <strong>${escapeHtml(c.ceo)}</strong> <span class="stamp-box">(인)</span></div>
-              <div class="mt-4 font-bold text-[13px]">${escapeHtml(c.authority)} 귀하</div>
+              <div class="mt-4 font-bold" style="font-size: 17px;">${escapeHtml(c.authority)} 귀하</div>
             </div>
           </div>
         `;
