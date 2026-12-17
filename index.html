@@ -1337,14 +1337,15 @@
       if (docKey === 'plan_change_14' || docKey === 'plan_change_reduce_14') {
         const isReduce = docKey === 'plan_change_reduce_14';
         const afterFleet = isReduce ? Math.max(0, fleet - 1) : fleet + 1;
-        const beforeText = `보유대수: ${fleet}대`;
+        const siteTag14 = c.isBranch ? `[${c.branchName}] ` : '[본점] ';
+        const beforeText = `${siteTag14}보유대수: ${fleet}대`;
         const afterText = isReduce
-          ? `보유대수: ${afterFleet}대 (1대 감차)\n차량: [${f.carType || '대형'}] ${f.carModel} (${f.plateNo})`
-          : `보유대수: ${afterFleet}대 (1대 증차)\n차량: [${f.carType || '대형'}] ${f.carModel} (${f.plateNo})`;
+          ? `${siteTag14}보유대수: ${afterFleet}대 (1대 감차)\n차량: [${f.carType || '대형'}] ${f.carModel} (${f.plateNo})`
+          : `${siteTag14}보유대수: ${afterFleet}대 (1대 증차)\n차량: [${f.carType || '대형'}] ${f.carModel} (${f.plateNo})`;
         const rawReason = isReduce
           ? (f.planReason && f.planReason !== '여객 수송 수요 대응을 위한 신규 전세버스 증차 등록' ? f.planReason : `여객 수요 감소로 인한 사업구조 개선\n(차고지: ${garage})`)
           : (f.planReason || `여객 수송 수요 대응을 위한 신규 전세버스 증차 등록`);
-        const reasonText = rawReason.replace(/\s*\(차고지:/g, '\n(차고지:');
+        const reasonText = (c.isBranch ? `[영업소: ${c.branchName}] ` : '[본점] ') + rawReason.replace(/\s*\(차고지:/g, '\n(차고지:');
         return `
           <div class="a4-pdf-sheet">
             <img class="pdf-bg" src="${PDF_BG.passenger_14}" alt="별지 제14호서식 원본" />
@@ -1385,7 +1386,7 @@
             <div class="pdf-field sm" style="left:67.5%; top:26.2%; width:13%;">전세버스</div>
             <div class="pdf-field xs" style="left:38.2%; top:31.5%; width:25%; font-size:7.6pt; line-height:1.18;">${escapeHtml(beforeText).replace(/\n/g, '<br/>')}</div>
             <div class="pdf-field xs" style="left:64.0%; top:31.5%; width:25%; font-size:7.6pt; line-height:1.18;">${escapeHtml(afterText).replace(/\n/g, '<br/>')}</div>
-            <div class="pdf-field xs" style="left:38.2%; top:38.9%; width:50%; font-size:8.2pt; line-height:1.22;">${escapeHtml(f.changeType === "diff_type" ? "타 차종간 대폐차(차종변경)" : `단순 용도변경(기존→자가용, 보유자가용 ${f.plateNo}→영업용 ${f.oldPlateNo || f.plateNo})`)} - ${escapeHtml(f.changeReason)}<br/>(차고지: ${escapeHtml(garage)})</div>
+            <div class="pdf-field xs" style="left:38.2%; top:38.9%; width:50%; font-size:8.2pt; line-height:1.22;">${escapeHtml(f.changeType === "diff_type" ? "타 차종간 대폐차(차종변경)" : `단순 용도변경(기존→자가용, 보유자가용 ${f.plateNo}→영업용 ${f.oldPlateNo || f.plateNo})`)} - ${escapeHtml(f.changeReason)}<br/>(${c.isBranch ? `영업소: ${escapeHtml(c.branchName)} · ` : '본점 · '}차고지: ${escapeHtml(garage)})</div>
             <div class="pdf-field chk" style="left:34.6%; top:49.1%; width:1.6%; height:1.9%;">✓</div>
             <div class="pdf-field sm" style="left:53.5%; top:57.75%; width:4.5%; text-align:right; line-height:1.1;">${escapeHtml(dY)}</div>
             <div class="pdf-field sm" style="left:61.5%; top:57.75%; width:3.5%; text-align:right; line-height:1.1;">${escapeHtml(dM)}</div>
@@ -1602,12 +1603,13 @@
             <table class="doc-table mb-4">
               <tr><th style="width:20%">운수사업자</th><td style="width:30%">${escapeHtml(c.name)}</td><th style="width:20%">사업자번호</th><td style="width:30%">${escapeHtml(c.bizNo)}</td></tr>
               <tr><th>대표자</th><td>${escapeHtml(c.ceo)}</td><th>작성일자</th><td>${dateTxt}</td></tr>
+              <tr><th>사업장 구분</th><td colspan="3"><strong>${c.isBranch ? `영업소 (${escapeHtml(c.branchName)})` : '본점 (주사무소)'}</strong>${c.isBranch ? ` · 주소: ${escapeHtml(c.addr)}` : ''}</td></tr>
             </table>
             <table class="doc-table mb-6">
               <thead><tr><th style="width:18%">구분</th><th style="width:41%">변경 전 (구 사업계획)</th><th style="width:41%">변경 후 (신 사업계획)</th></tr></thead>
               <tbody>
                 <tr><th>사업의 종류</th><td class="text-center">전세버스운송사업</td><td class="text-center">전세버스운송사업</td></tr>
-                <tr><th>보유 차량 대수</th><td class="text-center">총 <strong>${fleet}</strong> 대</td><td class="text-center">총 <strong>${afterFleet}</strong> 대 (${isSale ? '1대 감차' : isReplace ? '대폐차 대수 유지' : '1대 증차'})</td></tr>
+                <tr><th>보유 차량 대수<br/><span class="text-[11px] font-normal">(${c.isBranch ? escapeHtml(c.branchName) : '본점'})</span></th><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${fleet}</strong> 대</td><td class="text-center">${c.isBranch ? escapeHtml(c.branchName) + ' ' : '본점 '}총 <strong>${afterFleet}</strong> 대 (${isSale ? '1대 감차' : isReplace ? '대폐차 대수 유지' : '1대 증차'})</td></tr>
                 <tr>
                   <th>대상 차량 내역</th>
                   <td>${isReplace ? `차량번호: ${escapeHtml(f.oldPlateNo)}<br/>차종/차명: ${escapeHtml(f.oldCarType || '대형')} · ${escapeHtml(f.oldCarModel || f.oldCarDesc)}<br/>차대번호: ${escapeHtml(f.oldVin || '-')}<br/>연식/정원: ${escapeHtml(f.oldYear || '-')} / ${escapeHtml(f.oldSeats || '-')}` : isSale ? '-' : '해당 없음 (신규 증차)'}</td>
@@ -1650,7 +1652,7 @@
             </div>
             <div class="doc-title border-b-2 border-gray-900 mb-4">이 사 회  회 의 록</div>
             <table class="doc-table mb-4">
-              <tr><th style="width:22%">회사명</th><td>${escapeHtml(c.name)}</td><th style="width:20%">개최일시</th><td>${escapeHtml(f.boardDateTime)}</td></tr>
+              <tr><th style="width:22%">회사명</th><td>${escapeHtml(c.name)}${c.isBranch ? ` <span class="text-xs font-semibold">(${escapeHtml(c.branchName)})</span>` : ' <span class="text-xs">(본점)</span>'}</td><th style="width:20%">개최일시</th><td>${escapeHtml(f.boardDateTime)}</td></tr>
               <tr><th>개최장소</th><td>${escapeHtml(f.boardPlace)}</td><th>출석현황</th><td>${escapeHtml(f.boardQuorum)}</td></tr>
               <tr><th>전체 임원 명단</th><td colspan="3">${boardInfo.allDirectors.map((d) => escapeHtml(d)).join(', ')}</td></tr>
               <tr><th>참석 임원 명단</th><td colspan="3">${directorsList.map((d) => escapeHtml(d)).join(', ')}</td></tr>
@@ -2086,7 +2088,8 @@
         addr: String(br.addr || '').trim() || hq.addr,
         garage: String(br.garage || '').trim() || hq.garage,
         authority: String(br.authority || '').trim() || hq.authority,
-        branchFleetCount: br.fleetCount !== '' && br.fleetCount !== undefined ? Number(br.fleetCount) || 0 : 0
+        fleetCount: (br.fleetCount !== '' && br.fleetCount !== undefined && br.fleetCount !== null) ? (Number(br.fleetCount) || 0) : hq.fleetCount,
+        branchFleetCount: (br.fleetCount !== '' && br.fleetCount !== undefined && br.fleetCount !== null) ? (Number(br.fleetCount) || 0) : hq.fleetCount
       };
     }
 
@@ -2111,7 +2114,7 @@
         if (branches.length > 0) {
           const eff = getEffectiveCompany();
           hint.textContent = eff.isBranch
-            ? `현재 [${eff.branchName}] 주소·차고지·관할관청·연락처가 서식에 적용됩니다.`
+            ? `현재 [${eff.branchName}] 보유대수(${eff.fleetCount}대)·주소·차고지·관할관청·연락처가 서식에 적용됩니다.`
             : `등록된 영업소 ${branches.length}곳 · 필요 시 위 목록에서 선택하세요.`;
         } else {
           hint.textContent = '영업소는 [회사 기본정보 설정]에서 등록할 수 있습니다.';
@@ -2743,6 +2746,14 @@
         if (!checklistArr.some((item) => item.includes('인감증명서')) && checklistArr.length) {
           checklistArr[checklistArr.length - 1] += `, 공동대표 전원(${jointNames}) 인감증명서 각 1부`;
         }
+      }
+      const chkSiteBadge = c.isBranch ? ` [영업소: ${c.branchName}]` : ' [본점]';
+      customChecklistTitle = customChecklistTitle + chkSiteBadge;
+      if (c.isBranch) {
+        checklistArr = [
+          `[영업소 구분: ${c.branchName}] 지점 사업자등록증 사본(해당 시), 본점 법인인감증명서·법인등기부등본 및 ${c.branchName} 차고지 확보서류를 함께 준비하세요.`,
+          ...checklistArr
+        ];
       }
       document.getElementById('checklistTitle').textContent = customChecklistTitle;
       document.getElementById('checklistItems').innerHTML = checklistArr
