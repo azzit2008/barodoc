@@ -234,6 +234,9 @@
     .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
     .bg-blue-50 { background-color: #eff6ff; }
     .bg-blue-50\/70 { background-color: rgba(239, 246, 255, 0.7); }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .border-indigo-200 { border-color: #c7d2fe; }
+    .text-indigo-800 { color: #3730a3; }
     .bg-amber-100 { background-color: #fef3c7; }
     .bg-blue-100 { background-color: #dbeafe; }
     .bg-blue-600 { background-color: #2563eb; }
@@ -705,10 +708,10 @@
     <!-- Workflow Selector Bar -->
     <section class="no-print mb-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-3.5">
-        <div class="flex items-center justify-between gap-2 mb-2.5 px-0.5">
+        <div class="flex items-center justify-between gap-2 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 mb-3">
           <div class="flex items-center gap-2">
             <span class="inline-block w-1.5 h-4 rounded-full bg-blue-600"></span>
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">업무선택</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-blue-900 tracking-tight">업무선택</h2>
           </div>
           <span class="text-[11px] sm:text-xs font-medium text-slate-500">처리할 민원 유형을 선택하세요</span>
         </div>
@@ -737,8 +740,8 @@
       <!-- Left Column: Input Form -->
       <section class="no-print xl:col-span-5 space-y-4">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+          <div class="flex items-center justify-between gap-2 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 mb-3">
+            <h2 class="text-sm font-bold text-blue-900 flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-blue-600"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
               <span>적용 중인 운수회사 정보</span>
             </h2>
@@ -756,8 +759,8 @@
 
         <!-- Vehicle & Application Form -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+          <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+            <h2 class="text-sm font-bold text-blue-900 flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-blue-600"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span>차량 및 신청 기본정보 입력</span>
             </h2>
@@ -766,11 +769,11 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">신청(작성)일자</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">신청(작성)일자</label>
               <input type="text" id="inpDocDate" maxlength="10" inputmode="numeric" placeholder="예: 2026-12-17" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">업무 처리 사업장 (본점 / 영업소)</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">업무 처리 사업장 (본점 / 영업소)</label>
               <select id="inpSelectedBranch" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg font-medium focus:ring-2 focus:ring-blue-500">
                 <option value="hq">본점 (주사무소)</option>
               </select>
@@ -780,7 +783,7 @@
 
           <!-- Sale Subtype Selector (감차·매도 업무 전용) -->
           <div id="sectionSaleType" class="hidden pt-3 border-t border-slate-100">
-            <label class="block text-sm font-semibold text-rose-700 mb-1">매도(매각) 업무 유형 선택</label>
+            <label class="block text-sm font-bold text-rose-700 mb-1">매도(매각) 업무 유형 선택</label>
             <select id="inpSaleSubType" class="w-full px-3 py-1.5 text-sm bg-white border border-rose-200 rounded-lg font-medium focus:ring-2 focus:ring-rose-500">
               <option value="reduce_sale">1. 감차 매각 (영업용 감차 + 용도변경 + 자가용 매도)</option>
               <option value="simple_sale">2. 단순 매도 (자가용 차량 매각)</option>
@@ -789,13 +792,13 @@
 
           <!-- Purpose Change / Replacement Old Vehicle -->
           <div id="sectionOldVehicle" class="hidden pt-3 border-t border-slate-100 space-y-3">
-            <h3 class="text-xs font-bold text-indigo-700 uppercase tracking-wide flex items-center gap-1.5">
+            <h3 class="text-sm font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1.5 tracking-wide flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
               <span>용도변경 / 대폐차 세부정보</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">대폐차 / 변경 유형</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">대폐차 / 변경 유형</label>
                 <select id="inpChangeType" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
                   <option value="same_type">1. 동일차종간 대폐차 (예: 대형→대형 · 조합 별도신고)</option>
                   <option value="diff_type">2. 타 차종간 대폐차 (예: 중형→대형 · 관청 차종변경신청)</option>
@@ -803,22 +806,22 @@
                 </select>
               </div>
               <div id="wrapReplaceTarget">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">변경 후(충당) 차량 구분</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">변경 후(충당) 차량 구분</label>
                 <select id="inpReplaceTarget" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
                   <option value="new_car">신규차량 (신규등록 신청서 생성)</option>
                   <option value="used_car">중고차량 (이전등록·양도증명서 생성)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">기존(용도변경 대상) 차량번호</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">기존(용도변경 대상) 차량번호</label>
                 <input type="text" id="inpOldPlateNo" placeholder="예: 경기99바 9999" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">기존차량 차대번호 (VIN)</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">기존차량 차대번호 (VIN)</label>
                 <input type="text" id="inpOldVin" maxlength="17" placeholder="예: ZYXWV98UTS7654321" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg uppercase" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">기존차량 차종 / 차명</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">기존차량 차종 / 차명</label>
                 <div class="grid grid-cols-12 gap-2">
                   <select id="inpOldCarType" class="col-span-5 px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
                     <option value="대형">대형</option>
@@ -828,14 +831,14 @@
                 </div>
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">기존차량 연식 / 승차정원</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">기존차량 연식 / 승차정원</label>
                 <div class="grid grid-cols-2 gap-2">
                   <input type="text" id="inpOldYear" placeholder="예: 2015년식" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
                   <input type="text" id="inpOldSeats" placeholder="예: 45인승" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
                 </div>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">변경 사유 상세</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">변경 사유 상세</label>
                 <input type="text" id="inpChangeReason" placeholder="예: 차량의 안전문제 및 노후화로 인한 교체(대폐차)" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
             </div>
@@ -843,54 +846,54 @@
 
           <!-- Counterparty (Transfer / Sale) -->
           <div id="sectionCounterparty" class="hidden pt-3 border-t border-slate-100 space-y-3">
-            <h3 id="counterpartyHeading" class="text-xs font-bold text-amber-700 uppercase tracking-wide flex items-center gap-1.5">
+            <h3 id="counterpartyHeading" class="text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 tracking-wide flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               <span>양도·양수 상대방 정보</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div id="wrapSalePrivatePlate" class="hidden sm:col-span-2 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
-                <label class="block text-sm font-semibold text-amber-900 mb-1">3단계: 용도변경 후 자가용 차량번호 (자동차양도증명서 기재용)</label>
+                <label class="block text-sm font-bold text-amber-900 mb-1">3단계: 용도변경 후 자가용 차량번호 (자동차양도증명서 기재용)</label>
                 <input type="text" id="inpSalePrivatePlate" placeholder="예: 70가 1234 (영업용→자가용 변경등록 후 부여받은 번호)" class="w-full px-3 py-1.5 text-sm bg-white border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500" />
               </div>
               <div id="wrapPartyRole">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">당사 역할</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">당사 역할</label>
                 <select id="inpPartyRole" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
                   <option value="transferor">당사가 양도인 (파는 쪽)</option>
                   <option value="transferee">당사가 양수인 (사는 쪽)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">거래(계약)일자</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">거래(계약)일자</label>
                 <input type="date" id="inpContractDate" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div class="grid grid-cols-12 gap-2">
                 <div class="col-span-7">
-                  <label class="block text-sm font-semibold text-slate-700 mb-1">상대방 법인명(성명)</label>
+                  <label class="block text-sm font-bold text-blue-900 mb-1">상대방 법인명(성명)</label>
                   <input type="text" id="inpOtherCorpName" placeholder="예: (주)수원화성투어" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
                 </div>
                 <div class="col-span-5">
-                  <label class="block text-sm font-semibold text-slate-700 mb-1">상대방 대표자명</label>
+                  <label class="block text-sm font-bold text-blue-900 mb-1">상대방 대표자명</label>
                   <input type="text" id="inpOtherCeoName" placeholder="예: 임꺽정" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
                 </div>
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">상대방 주민/법인등록번호</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">상대방 주민/법인등록번호</label>
                 <input type="text" id="inpOtherRegNo" maxlength="14" placeholder="예: 134111-0987654" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">상대방 연락처</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">상대방 연락처</label>
                 <input type="text" id="inpOtherPhone" placeholder="예: 031-999-8877" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-500 mb-1">양도 대수 (대 · 잠금)</label>
+                <label class="block text-sm font-bold text-slate-500 mb-1">양도 대수 (대 · 잠금)</label>
                 <input type="number" min="1" id="inpTransferCount" value="1" disabled readonly class="w-full px-3 py-1.5 text-sm bg-slate-100 text-slate-500 border border-slate-200 rounded-lg cursor-not-allowed" />
               </div>
               <div id="wrapTransferNote" class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">특약사항 (양도·양수 사유)</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">특약사항 (양도·양수 사유)</label>
                 <input type="text" id="inpTransferNote" placeholder="예: 전세버스 운송사업 권리 양도·양수" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">상대방 주소</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">상대방 주소</label>
                 <input type="text" id="inpOtherAddr" placeholder="예: 경기도 용인시 기흥구 중부대로 411" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
             </div>
@@ -908,24 +911,24 @@
           </div>
 
           <div class="pt-3 border-t border-slate-100 space-y-3">
-            <h3 id="vehicleSectionHeading" class="text-xs font-bold text-blue-700 uppercase tracking-wide flex items-center gap-1.5">
+            <h3 id="vehicleSectionHeading" class="text-sm font-bold text-blue-800 bg-blue-50 border border-blue-200 rounded-lg px-3 py-1.5 tracking-wide flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
               <span>대상 차량 정보</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">차량번호 / 신차량번호(선택)</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">차량번호 / 신차량번호(선택)</label>
               <div class="grid grid-cols-2 gap-2">
                 <input type="text" id="inpPlateNo" placeholder="기존: 경기11바1111" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
                 <input type="text" id="inpNewPlateNo" placeholder="신번호(사전할당 시)" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
               </div>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">차대번호 (VIN)</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">차대번호 (VIN)</label>
               <input type="text" id="inpVin" maxlength="17" placeholder="예: ABCED12FGHI012345" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 uppercase" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">차종 / 차명</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">차종 / 차명</label>
               <div class="grid grid-cols-12 gap-2">
                 <select id="inpCarType" class="col-span-5 px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                   <option value="대형">대형</option>
@@ -935,14 +938,14 @@
               </div>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">연식 / 승차정원</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">연식 / 승차정원</label>
               <div class="grid grid-cols-2 gap-2">
                 <input type="text" id="inpYear" placeholder="예: 2026년식" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
                 <input type="text" id="inpSeats" placeholder="예: 45인승" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">색상 / 주행거리(km)</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">색상 / 주행거리(km)</label>
               <div class="grid grid-cols-2 gap-2">
                 <input type="text" id="inpColor" placeholder="예: 흰색/청색" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
                 <input type="text" id="inpMileage" placeholder="예: 12,345" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
@@ -951,11 +954,11 @@
             <div id="wrapVehiclePrice" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2">
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
                 <div class="sm:col-span-7">
-                  <label class="block text-sm font-semibold text-slate-700 mb-1">취득(매매)가액 (원)</label>
+                  <label class="block text-sm font-bold text-blue-900 mb-1">취득(매매)가액 (원)</label>
                   <input type="text" id="inpPrice" placeholder="예: 215,000,000" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
                 </div>
                 <div class="sm:col-span-5">
-                  <label class="block text-sm font-semibold text-slate-700 mb-1">부가세 구분</label>
+                  <label class="block text-sm font-bold text-blue-900 mb-1">부가세 구분</label>
                   <select id="inpVatType" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                     <option value="included">부가세 포함 (VAT 포함)</option>
                     <option value="excluded">부가세 별도 (공급가액)</option>
@@ -964,13 +967,13 @@
               </div>
               <div id="priceBreakdownBox" class="text-[11px] text-slate-700 flex flex-wrap gap-x-3 gap-y-1"></div>
               <div class="pt-1.5 border-t border-slate-200 space-y-2">
-                <label class="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                <label class="flex items-center gap-2 text-sm font-bold text-blue-900 cursor-pointer">
                   <input type="checkbox" id="chkMinResidual" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
                   <span>신차출고 후 만 6년 경과 (최저 시가표준기준가격: 출고가격 10% 적용)</span>
                 </label>
                 <div id="wrapNewCarPrice" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                   <div class="sm:col-span-7">
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">자동차출고(취득)가격(부가세제외)</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">자동차출고(취득)가격(부가세제외)</label>
                     <input type="text" id="inpNewCarPrice" placeholder="예: 215,000,000" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
                   </div>
                   <div class="sm:col-span-5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
@@ -981,11 +984,11 @@
               </div>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-sm font-semibold text-slate-700 mb-1">사용본거지 (차고지 주소)</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">사용본거지 (차고지 주소)</label>
               <input type="text" id="inpGarageAddr" placeholder="회사 설정의 차고지 주소 자동 반영" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
             <div id="wrapPlanReason" class="sm:col-span-2">
-              <label class="block text-sm font-semibold text-slate-700 mb-1">사업계획 변경 사유 (변경신청서 · 신·구 대비표 공통 반영)</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">사업계획 변경 사유 (변경신청서 · 신·구 대비표 공통 반영)</label>
               <input type="text" id="inpPlanReason" placeholder="예: 여객 수송 수요 대응을 위한 신규 전세버스 증차 등록" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
             </div>
@@ -993,8 +996,8 @@
 
           <!-- Board Meeting Minutes Info -->
           <div class="pt-3 border-t border-slate-100 space-y-3">
-            <label class="flex items-center justify-between cursor-pointer">
-              <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <label class="flex items-center justify-between cursor-pointer bg-slate-100 border border-slate-200 rounded-lg px-3 py-2">
+              <span class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-500"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                 <span>법인 이사회 회의록 함께 생성하기</span>
               </span>
@@ -1002,23 +1005,23 @@
             </label>
             <div id="sectionBoard" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">이사회 개최일시</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">이사회 개최일시</label>
                 <input type="text" id="inpBoardDateTime" maxlength="16" placeholder="예: 2026-12-17 10:00" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">재적 / 참석 이사 수</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">재적 / 참석 이사 수</label>
                 <input type="text" id="inpBoardQuorum" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">개최 장소</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">개최 장소</label>
                 <input type="text" id="inpBoardPlace" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div class="sm:col-span-2 space-y-2">
-                <label class="block text-sm font-semibold text-slate-700">참석 임원 선택 (기본정보 연동 · 체크한 임원만 참석)</label>
+                <label class="block text-sm font-bold text-blue-900">참석 임원 선택 (기본정보 연동 · 체크한 임원만 참석)</label>
                 <div id="directorsEditorList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">이사회 의장 선택 (참석자 중 선택)</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">이사회 의장 선택 (참석자 중 선택)</label>
                 <select id="inpBoardChair" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500"></select>
               </div>
             </div>
@@ -1026,33 +1029,33 @@
 
           <!-- Agent / Delegation -->
           <div class="pt-3 border-t border-slate-100 space-y-3">
-            <label class="flex items-center justify-between cursor-pointer">
-              <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <label class="flex items-center justify-between cursor-pointer bg-slate-100 border border-slate-200 rounded-lg px-3 py-2">
+              <span class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
                 <span>대리인 위임장 함께 생성하기</span>
               </span>
               <input type="checkbox" id="chkIncludeAgent" checked class="w-4 h-4 text-blue-600 rounded border-slate-300" />
             </label>
             <div id="wrapJointSubmitter" class="hidden mb-3 bg-amber-50/80 border border-amber-200 rounded-lg p-2.5 space-y-1.5">
-              <label class="block text-sm font-semibold text-amber-900">공동대표 직접 접수자 선택 (나머지 공동대표 → 접수자 위임장 자동 생성)</label>
+              <label class="block text-sm font-bold text-amber-900">공동대표 직접 접수자 선택 (나머지 공동대표 → 접수자 위임장 자동 생성)</label>
               <select id="inpJointSubmitter" class="w-full px-3 py-1.5 text-sm bg-white border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500"></select>
               <p class="text-[11px] text-amber-800">※ 공동대표 중 1명이 직접 접수할 경우, 나머지 공동대표의 위임장이 함께 생성됩니다.</p>
             </div>
             <div id="sectionAgent" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">대리인 성명</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">대리인 성명</label>
                 <input type="text" id="inpAgentName" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">대리인 생년월일</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">대리인 생년월일</label>
                 <input type="text" id="inpAgentBirth" placeholder="예: 880101" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">대리인 연락처</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">대리인 연락처</label>
                 <input type="text" id="inpAgentPhone" placeholder="예: 010-9876-5432" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
               <div class="sm:col-span-3">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">대리인 주소</label>
+                <label class="block text-sm font-bold text-blue-900 mb-1">대리인 주소</label>
                 <input type="text" id="inpAgentAddr" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
             </div>
@@ -1084,7 +1087,7 @@
                 <button type="button" id="btnZoomFit" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">화면 맞춤</button>
                 <button type="button" id="btnZoom100" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">A4 실제 크기(100%)</button>
               </div>
-              <label class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 cursor-pointer select-none">
+              <label class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-900 cursor-pointer select-none">
                 <input type="checkbox" id="chkShowAllDocs" checked class="w-3.5 h-3.5 text-blue-600 rounded" />
                 <span>선택 단계 서류 한 번에 보기</span>
               </label>
@@ -1105,7 +1108,7 @@
     <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto px-5 sm:px-6 pb-5 sm:pb-6 pt-0">
       <div class="sticky top-0 z-10 bg-white flex items-center justify-between border-b border-slate-200 pt-4 pb-3 mb-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900">운수회사 기본정보 설정</h2>
+          <h2 class="text-base font-extrabold text-blue-900">운수회사 기본정보 설정</h2>
           <p class="text-xs text-slate-500">한 번 저장하면 브라우저에 보관되어 모든 법정 별지 서식에 자동 반영됩니다.</p>
         </div>
         <button id="btnCloseCompanyModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
@@ -1114,12 +1117,12 @@
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">상호 (법인명)</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">상호 (법인명)</label>
           <input type="text" id="cmpName" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5">
           <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">대표자 유형</label>
+            <label class="block text-sm font-bold text-blue-900 mb-1">대표자 유형</label>
             <select id="cmpCeoType" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm">
               <option value="single">단독대표</option>
               <option value="each">각자대표 (2인 이상)</option>
@@ -1128,17 +1131,17 @@
           </div>
           <div id="wrapSingleCeo" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">대표자 성명</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">대표자 성명</label>
               <input type="text" id="cmpCeo" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">대표자 생년월일 (직접 접수용·선택)</label>
+              <label class="block text-sm font-bold text-blue-900 mb-1">대표자 생년월일 (직접 접수용·선택)</label>
               <input type="text" id="cmpCeoBirth" maxlength="10" placeholder="예: 750315" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg" />
             </div>
           </div>
           <div id="wrapMultiCeo" class="hidden space-y-2">
             <div class="flex items-center justify-between">
-              <label class="block text-sm font-semibold text-slate-700">대표자 명단</label>
+              <label class="block text-sm font-bold text-blue-900">대표자 명단</label>
               <button type="button" id="btnAddCmpCeo" class="px-2.5 py-1 text-xs bg-blue-100 hover:bg-blue-200 text-blue-800 font-semibold rounded-md">+ 대표자 추가</button>
             </div>
             <div id="cmpCeosEditorList" class="space-y-1.5"></div>
@@ -1146,44 +1149,44 @@
           </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">사업자등록번호</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">사업자등록번호</label>
           <input type="text" id="cmpBizNo" maxlength="12" placeholder="예: 123-45-67890" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">법인(주민)등록번호</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">법인(주민)등록번호</label>
           <input type="text" id="cmpCorpNo" maxlength="14" placeholder="예: 123111-0123456" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">대표 전화번호</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">대표 전화번호</label>
           <input type="text" id="cmpPhone" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">전자우편 (이메일)</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">전자우편 (이메일)</label>
           <input type="email" id="cmpEmail" placeholder="예: abc@abc.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-sm font-semibold text-slate-700 mb-1">주사무소 주소</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">주사무소 주소</label>
           <input type="text" id="cmpAddr" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-sm font-semibold text-slate-700 mb-1">차고지 주소</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">차고지 주소</label>
           <input type="text" id="cmpGarage" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">현재 보유 차량 대수 (대)</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">현재 보유 차량 대수 (대)</label>
           <input type="number" id="cmpFleetCount" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">관할관청 (수신처)</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">관할관청 (수신처)</label>
           <input type="text" id="cmpAuthority" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-sm font-semibold text-slate-700 mb-1">소속 전세버스운송사업조합</label>
+          <label class="block text-sm font-bold text-blue-900 mb-1">소속 전세버스운송사업조합</label>
           <input type="text" id="cmpAssoc" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div class="sm:col-span-2 space-y-2 pt-1">
           <div class="flex items-center justify-between">
-            <label class="block text-sm font-semibold text-slate-700">임원 명단 (이사회 회의록과 실시간 연동)</label>
+            <label class="block text-sm font-bold text-blue-900">임원 명단 (이사회 회의록과 실시간 연동)</label>
             <button id="btnCmpAddDirector" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 font-semibold">+ 임원 추가</button>
           </div>
           <div id="cmpDirectorsEditorList" class="space-y-1.5"></div>
@@ -1191,7 +1194,7 @@
         <div class="sm:col-span-2 space-y-2 pt-3 border-t border-slate-200">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label class="block text-sm font-semibold text-slate-700">영업소 목록 (선택 등록 · 업무 시 선택)</label>
+              <label class="block text-sm font-bold text-blue-900">영업소 목록 (선택 등록 · 업무 시 선택)</label>
               <p class="text-[11px] text-slate-500">비워 둔 항목은 본점 기본정보가 자동 적용됩니다.</p>
             </div>
             <button id="btnCmpAddBranch" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 font-semibold">+ 영업소 추가</button>
@@ -1215,7 +1218,7 @@
     <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900">저장된 민원서류 작성 내역</h2>
+          <h2 class="text-base font-extrabold text-blue-900">저장된 민원서류 작성 내역</h2>
           <p class="text-xs text-slate-500">저장된 건을 클릭하면 입력 정보가 복원되어 바로 수정·인쇄할 수 있습니다.</p>
         </div>
         <button id="btnCloseHistoryModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
@@ -1439,45 +1442,45 @@
 
     const WORKFLOW_META = {
       new_reg: {
-        label: '증차·신차 (신규등록)',
+        label: '신규등록 (증차·신차)',
         docs: ['plan_change_14', 'plan_compare', 'board_minutes', 'delegation_city', 'new_reg_9', 'acq_tax', 'delegation'],
         checklist: [
           '[1단계 조합·관청] 사업계획 변경(증차) 신청서(별지 제14호), 사업계획서(신·구 대비표), 이사회 회의록, 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 지참서류] 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 차고지 확보서류(토지등기부·임대계약서)',
           '[2단계 등록사업소] 자동차 신규등록 신청서(별지 제9호), 취득세 신고서, 위임장(대리인 신분증 사본)',
-          '[2단계 지참서류] 증차 신고수리 공문, 임시운행허가증·임시번호판, 영업용 책임보험가입증명서, 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서(차량 매입), 자동차제작증(또는 수입신고필증)'
+          '[2단계 지참서류] 증차 신고수리 공문, 임시운행허가증·임시번호판, 영업용 책임보험가입증명서, 법인인감증명서, 세금계산서(차량 매입), 자동차제작증(또는 수입신고필증)'
         ]
       },
       transfer: {
-        label: '양도·양수 (이전등록)',
+        label: '이전등록 (양도·양수)',
         docs: ['transfer_report_17', 'transfer_contract', 'board_minutes', 'delegation_city', 'car_transfer_14', 'transfer_cert_15', 'acq_tax', 'delegation'],
         checklist: [
           '[1단계 조합·관청] 양도·양수 신고서(별지 제17호), 양도·양수 계약서, 이사회 회의록(양도·양수 각), 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 지참서류] 양도 차량 등록증 사본, 양도·양수인 법인인감증명서·법인등기부등본·사업자등록증 사본, 최저 등록기준대수 충족 확인',
           '[2단계 등록사업소] 이전등록 신청서(별지 제14호, 계약일 15일 이내), 자동차양도증명서(별지 제15호), 취득세 신고서, 위임장(대리인 신분증 사본)',
-          '[2단계 지참서류] 양도·양수 수리공문, 자동차등록증 원본, 영업용 책임보험가입증명서, 양도인 매도용 법인인감증명서, 양수인 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서'
+          '[2단계 지참서류] 양도·양수 수리공문, 자동차등록증 원본, 영업용 책임보험가입증명서, 양도인 매도용 법인인감증명서, 양수인 법인인감증명서, 세금계산서'
         ]
       },
       sale: {
-        label: '감차·매도 (차량매각)',
+        label: '차량매각 (감차·매도)',
         docs: ['plan_change_reduce_14', 'plan_compare', 'board_minutes', 'delegation_city', 'car_change_11', 'delegation_old', 'transfer_cert_15', 'transfer_contract'],
         checklist: [
           '[1단계 조합·관청] 사업계획 변경(감차) 신청서(별지 제14호), 사업계획서(신·구 대비표), 이사회 회의록, 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 지참서류] 자동차등록원부(갑·을), 법인인감증명서, 법인등기부등본, 사업자등록증 사본',
           '[2단계 용도변경] 자동차 변경등록 신청서(별지 제11호, 영업용→자가용), 위임장(용도변경용·대리인 신분증)',
-          '[2단계 지참서류] 감차 수리공문, 자동차등록증 원본, 영업용 번호판 2매, 자가용 책임보험가입증명서, 법인인감증명서, 법인등기부등본, 사업자등록증 사본',
+          '[2단계 지참서류] 감차 수리공문, 자동차등록증 원본, 영업용 번호판 2매, 자가용 책임보험가입증명서, 법인인감증명서',
           '[3단계 자가용 매도] 자가용 번호 자동차양도증명서(별지 제15호), 양도·양수 계약서',
-          '[3단계 지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서(매각)'
+          '[3단계 지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 세금계산서(매각)'
         ]
       },
       purpose_change: {
-        label: '대폐차·전환 (용도변경)',
+        label: '용도변경 (대폐차·전환)',
         docs: ['plan_change_replace_15', 'plan_compare', 'board_minutes', 'delegation_city', 'car_change_11', 'delegation'],
         checklist: [
           '[1단계 조합·관청] 사업계획 변경(대폐차) 신고서(별지 제15호), 신·구 대비표, 이사회 회의록, 위임장(시청·관청 접수용·대리인 신분증 사본)',
           '[1단계 조합·관청] 법인등기부등본, 법인인감증명서, 기존 차량 등록증 사본, 대체차량 확보서류(제작증 등)',
           '[2단계 등록사업소] 여객자동차운송사업계획 변경신고필증, 자동차 변경등록 신청서(별지 제11호)',
-          '[2단계 지참서류] 기존 자동차등록증 원본, 번호판 2매, 영업용 책임보험가입증명서, 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 차령 요건 확인'
+          '[2단계 지참서류] 기존 자동차등록증 원본, 번호판 2매, 영업용 책임보험가입증명서, 차령 요건 확인'
         ]
       }
     };
@@ -1508,15 +1511,13 @@
 
     function formatBoardDateTime(raw) {
       const s = String(raw || '').trim();
-      if (!s) return '      년     월     일    시   분';
-      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2}))?$/);
+      if (!s) return '      년     월     일    :  ';
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}):(\d{2}))?$/);
       if (m) {
-        const timePart = m[4] ? ' ' + String(m[4]).padStart(2, '0') + '시 ' + m[5] + '분' : '';
+        const timePart = m[4] ? ' ' + m[4] + ':' + m[5] : '';
         return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일' + timePart;
       }
-      return s.replace(/(\d{1,2}):(\d{2})(?!\d)/, function (_, hh, mm) {
-        return String(hh).padStart(2, '0') + '시 ' + mm + '분';
-      });
+      return s;
     }
 
     function formatKoreanDate(isoDate) {
@@ -2519,33 +2520,33 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-0.5">영업소명 (필수)</label>
+              <label class="block text-xs font-bold text-blue-900 mb-0.5">영업소명 (필수)</label>
               <input type="text" data-cbr-idx="${idx}" data-cbr-field="name" value="${escapeHtml(br.name || '')}" placeholder="예: 동탄영업소" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-0.5">지점 사업자등록번호 (선택)</label>
+              <label class="block text-xs font-bold text-blue-900 mb-0.5">지점 사업자등록번호 (선택)</label>
               <input type="text" data-cbr-idx="${idx}" data-cbr-field="bizNo" maxlength="12" value="${escapeHtml(br.bizNo || '')}" placeholder="예: 123-85-00001" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-0.5">영업소 전화번호 (선택)</label>
+              <label class="block text-xs font-bold text-blue-900 mb-0.5">영업소 전화번호 (선택)</label>
               <input type="text" data-cbr-idx="${idx}" data-cbr-field="phone" value="${escapeHtml(br.phone || '')}" placeholder="예: 031-000-0000" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-0.5">배치 대수 (선택)</label>
+                <label class="block text-xs font-bold text-blue-900 mb-0.5">배치 대수 (선택)</label>
                 <input type="number" min="0" data-cbr-idx="${idx}" data-cbr-field="fleetCount" value="${escapeHtml(br.fleetCount !== undefined ? String(br.fleetCount) : '')}" placeholder="대" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-0.5">관할관청 (선택)</label>
+                <label class="block text-xs font-bold text-blue-900 mb-0.5">관할관청 (선택)</label>
                 <input type="text" data-cbr-idx="${idx}" data-cbr-field="authority" value="${escapeHtml(br.authority || '')}" placeholder="예: 화성특별시장" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
               </div>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-0.5">영업소 주소 (선택)</label>
+              <label class="block text-xs font-bold text-blue-900 mb-0.5">영업소 주소 (선택)</label>
               <input type="text" data-cbr-idx="${idx}" data-cbr-field="addr" value="${escapeHtml(br.addr || '')}" placeholder="비워 두면 본점 주소 자동 적용" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-0.5">영업소 차고지 주소 (사용본거지·선택)</label>
+              <label class="block text-xs font-bold text-blue-900 mb-0.5">영업소 차고지 주소 (사용본거지·선택)</label>
               <input type="text" data-cbr-idx="${idx}" data-cbr-field="garage" value="${escapeHtml(br.garage || '')}" placeholder="비워 두면 본점 차고지 자동 적용" class="cbr-inp w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm" />
             </div>
           </div>
@@ -2647,7 +2648,7 @@
         .map((item, idx) => `
           <div class="flex items-center gap-1.5">
             ${ceoType === 'each'
-              ? `<label class="flex items-center gap-1 text-[11px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 px-2 py-1.5 rounded-lg shrink-0 cursor-pointer"><input type="radio" name="cmpActiveCeo" value="${idx}" ${idx === modalActiveCeoIdx ? 'checked' : ''} class="cceo-radio text-blue-600" /><span>서류 사용</span></label>`
+              ? `<label class="flex items-center gap-1 text-[11px] font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2 py-1.5 rounded-lg shrink-0 cursor-pointer"><input type="radio" name="cmpActiveCeo" value="${idx}" ${idx === modalActiveCeoIdx ? 'checked' : ''} class="cceo-radio text-blue-600" /><span>서류 사용</span></label>`
               : `<span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-1.5 rounded-lg shrink-0">공동 ${idx + 1}</span>`
             }
             <input type="text" data-cceo-idx="${idx}" value="${escapeHtml((item && item.name) || '')}" placeholder="대표자 성명" class="cceo-inp flex-1 min-w-0 px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
@@ -3062,7 +3063,7 @@
         customChecklistTitle = '단순 매도 (자가용 차량 매각) 구비서류 체크리스트';
         checklistArr = [
           '[1단계 매도 서류] ' + (state.form.includeBoard ? '이사회 회의록, ' : '') + '자동차양도증명서(별지 제15호), 차량 양도·양수 계약서',
-          '[지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 법인등기부등본, 사업자등록증 사본, 세금계산서(매각)'
+          '[지참서류] 자동차등록증 원본, 양도인 매도용 법인인감증명서, 사업자등록증 사본, 세금계산서(매각)'
         ];
       }
       if (state.workflow === 'purpose_change') {
@@ -3132,14 +3133,10 @@
       const chkSiteBadge = c.isBranch ? ` [영업소: ${c.branchName}]` : ' [본점]';
       customChecklistTitle = customChecklistTitle + chkSiteBadge;
       if (c.isBranch) {
-        checklistArr = checklistArr.map((item) => {
-          if (!item.includes('지참서류')) return item;
-          return item
-            .replace(/사업자등록증 사본/g, `사업자등록증 사본(본점·${c.branchName} 지점)`)
-            .replace(/법인등기부등본/g, '법인등기부등본(본점)')
-            .replace(/차고지 확보서류/g, `${c.branchName} 차고지 확보서류`)
-            .replace(/(양도인 매도용 |양수인 )?법인인감증명서/g, (m, p) => p ? m : '법인인감증명서(본점)');
-        });
+        checklistArr = [
+          `[영업소 구분: ${c.branchName}] 지점 사업자등록증 사본(해당 시), 본점 법인인감증명서·법인등기부등본 및 ${c.branchName} 차고지 확보서류를 함께 준비하세요.`,
+          ...checklistArr
+        ];
       }
       document.getElementById('checklistTitle').textContent = customChecklistTitle;
       document.getElementById('checklistItems').innerHTML = checklistArr
