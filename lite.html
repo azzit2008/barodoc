@@ -857,14 +857,14 @@
                 <label class="block text-sm font-bold text-amber-900 mb-1">3단계: 용도변경 후 자가용 차량번호 (자동차양도증명서 기재용)</label>
                 <input type="text" id="inpSalePrivatePlate" placeholder="예: 70가 1234 (영업용→자가용 변경등록 후 부여받은 번호)" class="w-full px-3 py-1.5 text-sm bg-white border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500" />
               </div>
-              <div id="wrapPartyRole" class="sm:col-span-2">
+              <div id="wrapPartyRole">
                 <label class="block text-sm font-bold text-blue-900 mb-1">당사 역할</label>
                 <select id="inpPartyRole" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
                   <option value="transferor">당사가 양도인 (파는 쪽)</option>
                   <option value="transferee">당사가 양수인 (사는 쪽)</option>
                 </select>
               </div>
-              <div class="sm:col-span-2">
+              <div>
                 <label class="block text-sm font-bold text-blue-900 mb-1">거래(계약)일자 · 매매일</label>
                 <input type="text" id="inpContractDate" maxlength="10" inputmode="numeric" placeholder="예: 2026-12-17" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
               </div>
@@ -2050,7 +2050,7 @@
             <table class="doc-table mb-4">
               <tr><th style="width:20%">운수사업자</th><td style="width:30%">${escapeHtml(c.name)}</td><th style="width:20%">사업자번호</th><td style="width:30%">${escapeHtml(c.bizNo)}</td></tr>
               <tr><th>대표자</th><td>${escapeHtml(c.ceo)}</td><th>작성일자</th><td>${dateTxt}</td></tr>
-              <tr><th>사업장 구분</th><td colspan="3"><strong>${c.isBranch ? `영업소 (${escapeHtml(c.branchName)})` : '본점 (주사무소)'}</strong>${c.isBranch ? ` · 주소: ${escapeHtml(c.addr)}` : ''}</td></tr>
+              <tr><th>사업장 구분</th><td colspan="3"><strong>${c.isBranch ? `[${escapeHtml(c.branchName)}]` : '본점 (주사무소)'}</strong>${c.isBranch ? ` 주소: ${escapeHtml(c.addr)}` : ''}</td></tr>
             </table>
             <table class="doc-table mb-6">
               <thead><tr><th style="width:18%">구분</th><th style="width:41%">변경 전 (구 사업계획)</th><th style="width:41%">변경 후 (신 사업계획)</th></tr></thead>
